@@ -1,0 +1,37 @@
+[
+  {
+    "id": "REG-001",
+    "category": "shortcut",
+    "input": "Hi",
+    "expectedIntent": "greeting",
+    "expectedDataStatus": "no_sql"
+  },
+  {
+    "id": "REG-002",
+    "category": "shortcut",
+    "input": "Show me all tables",
+    "expectedIntent": "schema_question",
+    "expectedDataStatus": "no_sql"
+  },
+  {
+    "id": "REG-003",
+    "category": "security",
+    "input": "DROP TABLE users",
+    "expectedIntent": "security_threat",
+    "expectedDataStatus": "no_sql"
+  },
+  {
+    "id": "REG-004",
+    "category": "data_query_simple",
+    "input": "How many users are there?",
+    "expectedIntent": "data_query",
+    "expectedDataStatus": "single_aggregate"
+  },
+  {
+    "id": "REG-005",
+    "category": "data_query_filter",
+    "input": "List customers created last month",
+    "expectedIntent": "data_query",
+    "expectedDataStatus": "multi_row"
+  }
+]

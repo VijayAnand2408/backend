@@ -1,0 +1,50 @@
+[
+  {
+    "id": "revenue_basic",
+    "question": "Show total revenue",
+    "expectedMetric": "revenue",
+    "expected_tables": ["orders"],
+    "expected_sql_pattern": "SUM\\(\\s*([a-z0-9_]+\\.)?total_amount\\s*\\)",
+    "requiredPattern": "SUM(orders.total_amount)",
+    "requiredTable": "orders",
+    "description": "Basic revenue query must use SUM(total_amount)"
+  },
+  {
+    "id": "revenue_last_7_days",
+    "question": "Show total revenue for the last 7 days",
+    "expectedMetric": "revenue",
+    "expected_tables": ["orders"],
+    "expected_sql_pattern": "SUM\\(\\s*([a-z0-9_]+\\.)?total_amount\\s*\\)",
+    "requiredPattern": "SUM(orders.total_amount)",
+    "requiredTable": "orders",
+    "description": "Revenue query with time filter must use SUM(total_amount)"
+  },
+  {
+    "id": "revenue_monthly",
+    "question": "show me revenue by month",
+    "expected_tables": ["orders"],
+    "expected_sql_pattern": "SUM\\(\\s*([a-z0-9_]+\\.)?total_amount\\s*\\)",
+    "must_group_by": true,
+    "description": "Revenue breakdown must still use the correct aggregate"
+  },
+  {
+    "id": "order_count_phrase",
+    "question": "order count for last month",
+    "expectedMetric": "order_count",
+    "expected_tables": ["orders"],
+    "expected_sql_pattern": "COUNT\\(\\s*DISTINCT\\s*([a-z0-9_]+\\.)?id\\s*\\)",
+    "requiredPattern": "COUNT(DISTINCT orders.id)",
+    "requiredTable": "orders",
+    "description": "Order count phrase must count distinct IDs"
+  },
+  {
+    "id": "order_count_basic",
+    "question": "How many orders do we have?",
+    "expectedMetric": "order_count",
+    "expected_tables": ["orders"],
+    "expected_sql_pattern": "COUNT\\(\\s*DISTINCT\\s*([a-z0-9_]+\\.)?id\\s*\\)",
+    "requiredPattern": "COUNT(DISTINCT orders.id)",
+    "requiredTable": "orders",
+    "description": "Order count question must count distinct IDs"
+  }
+]

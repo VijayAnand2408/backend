@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { CatalogController } from '../controllers/catalog.controller.js';
+const router = Router();
+const controller = new CatalogController();
+router.get('/tables/:projectId', controller.getTables);
+router.get('/table/:tableId', controller.getTableById);
+router.post('/tables', controller.createTable);
+router.delete('/table/:tableId', controller.deleteTable);
+router.get('/columns/:tableId', controller.getColumns);
+router.post('/bulk-tables', controller.bulkCreateTables);
+export default router;
